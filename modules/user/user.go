@@ -1,23 +1,21 @@
 package user
 
 import (
-
-	"log"
-	"net/http"
-	"strconv"
 	"crypto/md5"
 	"database/sql"
 	"encoding/hex"
+	"log"
+	"net/http"
+	"strconv"
 
-	"vwa/util/render"
 	"vwa/helper/httphelper"
-	"vwa/util/session"
-	"vwa/util/database"
 	"vwa/helper/middleware"
+	"vwa/util/database"
+	"vwa/util/render"
+	"vwa/util/session"
 
 	"github.com/julienschmidt/httprouter"
 )
-
 
 type Self struct{}
 
@@ -37,18 +35,18 @@ func (self *Self) SetRouter(r *httprouter.Router) {
 
 func LoginHandler(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
 
-	type Resp struct{
-		Success bool `json:"success"`
-		Body string `json:"body"`
+	type Resp struct {
+		Success bool   `json:"success"`
+		Body    string `json:"body"`
 	}
 	if r.Method == "POST" {
 
-		if !validateForm(w,r,ps) {
+		if !validateForm(w, r, ps) {
 			res := Resp{}
 			res.Success = false
 			res.Body = "Empty email or Password"
 			render.JSONRender(w, res)
-		}else{
+		} else {
 			if loginAction(w, r, ps) {
 				res := Resp{}
 				res.Success = true
@@ -98,10 +96,10 @@ func Logout(w http.ResponseWriter, r *http.Request, _ httprouter.Params) {
 	httphelper.Redirect(w, r, "index", 302)
 }
 
-func validateForm(w http.ResponseWriter, r *http.Request, _ httprouter.Params)bool{
+func validateForm(w http.ResponseWriter, r *http.Request, _ httprouter.Params) bool {
 	uname := r.FormValue("email")
 	pass := r.FormValue("password")
-	if uname == "" || pass == ""{
+	if uname == "" || pass == "" {
 		return false
 	}
 	return true
@@ -109,11 +107,11 @@ func validateForm(w http.ResponseWriter, r *http.Request, _ httprouter.Params)bo
 
 /* type to handle user data that return form query */
 type UserData struct {
-	id    int
-	uname string
-	email string
+	id     int
+	uname  string
+	email  string
 	msisdn string
-	cnt int
+	cnt    int
 }
 
 var db *sql.DB
@@ -132,7 +130,8 @@ func checkUserQuery(username, pass string) *UserData {
 						FROM users 
 						WHERE email=$1 
 						AND password=$2
-						group by id,username,email,phone_number`)
+						group by id,username,email,phone_number`
+	)
 
 	stmt, err := db.Prepare(sql)
 	if err != nil {

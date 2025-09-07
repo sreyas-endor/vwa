@@ -1,10 +1,10 @@
 package render
 
 import (
-	"log"
-	"net/http"
 	"encoding/json"
 	"html/template"
+	"log"
+	"net/http"
 	"vwa/util/session"
 )
 
@@ -16,7 +16,7 @@ func HTMLRender(w http.ResponseWriter, r *http.Request, name string, data map[st
 
 	template := template.Must(template.ParseGlob("templates/*"))
 	err := template.ExecuteTemplate(w, name, data)
-	if err != nil{
+	if err != nil {
 		log.Println(err.Error())
 	}
 }

@@ -1,5 +1,6 @@
 package util
-import(
+
+import (
 	"log"
 	"net"
 	"net/url"

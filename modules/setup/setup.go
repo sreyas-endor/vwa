@@ -1,9 +1,9 @@
 package setup
 
-import(
+import (
+	"github.com/julienschmidt/httprouter"
 	"net/http"
 	"vwa/helper/middleware"
-	"github.com/julienschmidt/httprouter"
 )
 
 type Self struct{}
